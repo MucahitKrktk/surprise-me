@@ -1,0 +1,28 @@
+{
+  "name": "kat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-stencil": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/sometype-mono": "^5.3.1",
+    "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/bungee": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/milonga": "^5.3.1",
+    "@fontsource/monoton": "^5.3.1",
+    "@fontsource/rammetto-one": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

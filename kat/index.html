@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kat</title>
+    <meta
+      name="description"
+      content="Bu sayfayı ikiye katla. Sonra bir daha. 103. katta kâğıdın evrenden kalın olacak."
+    />
+    <meta name="theme-color" content="#fffdf8" />
+    <link rel="icon" href="/kat.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="yol" aria-hidden="true"></div>
+
+    <main id="metin">
+      <h1 class="gizli">Bu sayfayı ikiye katla.</h1>
+
+      <section class="dunya sayfa" aria-label="Sayfa">
+        <div class="an sol" data-bas="0.3" data-son="0.5">
+          <h2>Her katta kalınlık ikiye katlanır</h2>
+          <p>0,1 milimetreyle başladın. Kural bu kadar.</p>
+        </div>
+        <div class="an sol" data-bas="0.6" data-son="0.76">
+          <p class="dev">7 kat</p>
+          <p>1,28 santimetre. Çoğu kâğıt burada pes eder.</p>
+        </div>
+        <div class="an sag" data-bas="0.8" data-son="1">
+          <h3>Sekizincisini dene</h3>
+          <p>Ekrana basılı tut.</p>
+          <p class="not">
+            Rekor 12 kat. Britney Gallivan bunu 2002’de, lisedeyken, 1.200 metrelik tuvalet kâğıdıyla yaptı.
+          </p>
+        </div>
+      </section>
+
+      <section class="dunya hayvan" aria-label="Origami">
+        <div class="an sol" data-bas="0" data-son="0.22">
+          <h2>Diyelim ki kâğıt itiraz etmedi</h2>
+          <p>14. katta boyu 1,64 metre. Artık göz göze bakıyorsunuz.</p>
+        </div>
+        <div class="an sol" data-bas="0.27" data-son="0.55">
+          <h3>Bu hayvanların her biri tek bir kare</h3>
+          <p>Birine dokun, açılsın. Origamide kâğıt kesilmez, yalnızca katlanır.</p>
+        </div>
+        <div class="an sol" data-bas="0.62" data-son="1">
+          <p class="dev">16 kat</p>
+          <p>6,55 metre. Zürafa artık yukarı bakıyor.</p>
+        </div>
+      </section>
+
+      <section class="dunya sehir" aria-label="Açılır kitap">
+        <div class="an sol" data-bas="0" data-son="0.22">
+          <h2>Koca şehir iki sayfanın arasında</h2>
+          <p>20. kat: 105 metre. Galata Kulesi’ni az önce geçtik.</p>
+        </div>
+        <div class="an sag" data-bas="0.27" data-son="0.55">
+          <h3>Kitabı kapat</h3>
+          <p>Bir yere dokun, şehir dümdüz olsun. Yine dokun, ayağa kalksın.</p>
+          <p class="not">
+            İlk hareketli kitaplar çocuklar için değildi. 13. yüzyılda keşişler bayram günlerini hesaplamak
+            için sayfalara dönen çarklar takıyordu.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.62" data-son="1">
+          <p class="dev">23 kat</p>
+          <p>839 metre. Burj Halife 828’de kaldı.</p>
+        </div>
+      </section>
+
+      <section class="dunya dag" aria-label="Buruşuk dağ">
+        <div class="an sol" data-bas="0" data-son="0.24">
+          <h2>Şehri buruşturunca dağ oldu</h2>
+          <p>Buruşmuş bir kâğıt topunun yaklaşık dörtte üçü havadır. Onu ayakta tutan, kırışıkları.</p>
+        </div>
+        <div class="an sag" data-bas="0.29" data-son="0.55">
+          <h3>Bir uçak at</h3>
+          <p>Dokunduğun yerden kalkar.</p>
+        </div>
+        <div class="an sol" data-bas="0.62" data-son="1">
+          <p class="dev">27 kat</p>
+          <p>13,4 kilometre. Everest 8.849 metrede kaldı.</p>
+        </div>
+      </section>
+
+      <section class="dunya isik" aria-label="Işık kutusu">
+        <div class="an sol" data-bas="0" data-son="0.2">
+          <h2>Işık arkadan geliyor</h2>
+          <p>Her tepe ayrı bir kâğıt. Derinlik, aralarındaki boşluk.</p>
+        </div>
+        <div class="an sol" data-bas="0.24" data-son="0.42">
+          <p class="dev">30 kat</p>
+          <p>107 kilometre. Gökyüzünün bittiği yer 100’dü. Kutup ışıkları tam burada yanar.</p>
+        </div>
+        <div class="an sag" data-bas="0.47" data-son="0.7">
+          <h3>Yıldız aç</h3>
+          <p>Gece dediğin kara bir kâğıt. İğneyle del, ışık sızsın.</p>
+        </div>
+        <div class="an sol" data-bas="0.76" data-son="1">
+          <p class="dev">32 kat</p>
+          <p>429 kilometre. Uzay istasyonuna yandan bakıyoruz.</p>
+        </div>
+      </section>
+
+      <section class="dunya ay" aria-label="Gazete">
+        <div class="an sol" data-bas="0" data-son="0.25">
+          <h2>Bu Ay noktalardan ibaret</h2>
+          <p>Gazete baskısında gri yoktur. Büyük nokta, küçük nokta; gerisini gözün uydurur.</p>
+        </div>
+        <div class="an sol" data-bas="0.3" data-son="0.6">
+          <h3>Işığı sürükle</h3>
+          <p>Dolunay, yarım ay, hilal. Ay hiç değişmez, ışığın geldiği yer değişir.</p>
+        </div>
+        <div class="an sol" data-bas="0.66" data-son="1">
+          <p class="dev">42 kat</p>
+          <p>439.805 kilometre. Ay 384.400’de. Vardın, bir de geçtin.</p>
+        </div>
+      </section>
+
+      <section class="dunya gunes" aria-label="Ateş">
+        <div class="an sag" data-bas="0" data-son="0.26">
+          <h2>Kâğıt 230 derece civarında tutuşur</h2>
+          <p>Güneş’in yüzeyi 5.500 derece. Buradan sonrası biraz sıcak.</p>
+        </div>
+        <div class="an sag" data-bas="0.31" data-son="0.58">
+          <h3>Bir kâğıt at</h3>
+          <p>Dokun. Gözün arkada kalmasın.</p>
+        </div>
+        <div class="an sag" data-bas="0.65" data-son="1">
+          <p class="dev">51 kat</p>
+          <p>225 milyon kilometre. Güneş 149,6’da. Ay’dan buraya yalnızca dokuz kat sürdü.</p>
+        </div>
+      </section>
+
+      <section class="dunya galaksi" aria-label="Kıvrım">
+        <div class="an sol" data-bas="0" data-son="0.25">
+          <h2>Güneş’i şeritlere kesip sardık</h2>
+          <p>
+            Kâğıt telkâri: Rönesans’ta rahibeler kitapların yaldızlı kenar şeritlerini tüy kaleme sarıp süs
+            yapardı.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.3" data-son="0.58">
+          <h3>Yıldızları çöz</h3>
+          <p>Üstlerinde gezin, sarımları gevşesin. Kırmızı olan biziz.</p>
+        </div>
+        <div class="an sol" data-bas="0.65" data-son="1">
+          <p class="dev">83 kat</p>
+          <p>102 bin ışık yılı. Alttaki şerit artık Samanyolu’ndan uzun.</p>
+        </div>
+        <p id="burasi" aria-hidden="true">sen buradasın</p>
+      </section>
+
+      <section class="dunya son" aria-label="Altı üstü">
+        <div class="an ust" data-bas="0" data-son="0.13">
+          <p class="dev">103 kat</p>
+          <p>107 milyar ışık yılı. Gözlenebilir evren 93’te kaldı.</p>
+        </div>
+        <div class="an ust" data-bas="0.17" data-son="0.42">
+          <p>
+            Olmaz tabii. Bu kadar katlanan bir sayfanın eni protondan küçük kalırdı. Hesap doğru, kâğıt
+            yetersiz.
+          </p>
+        </div>
+        <div class="an alt" data-bas="0.8" data-son="1.1">
+          <p class="gizli">Altı üstü bir kâğıt.</p>
+          <button type="button" id="bastan">Baştan katla</button>
+        </div>
+      </section>
+    </main>
+
+    <p id="sayac"><b>0 kat</b><span>0,1 mm</span></p>
+    <p id="ipucu" aria-hidden="true">kaydır</p>
+    <nav id="yigin" aria-label="Dünyalar"></nav>
+    <button type="button" id="ses" aria-pressed="false">Sesi aç</button>
+
+    <p id="balon" role="status"></p>
+    <section id="sohbet" aria-label="Kulak ile sohbet" hidden>
+      <header>
+        <h2>Kulak</h2>
+        <button type="button" id="kapat">Kapat</button>
+      </header>
+      <div id="yazilar" role="log" aria-live="polite"></div>
+      <div id="oneri"></div>
+      <form id="sor">
+        <label class="gizli" for="soru">Kulak’a yaz</label>
+        <input id="soru" autocomplete="off" maxlength="140" placeholder="Eyfel kaç kat eder?" />
+        <button type="submit">Yaz</button>
+      </form>
+    </section>
+    <button type="button" id="kulak" aria-label="Kulak ile konuş" aria-expanded="false">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="kg" x1="0.1" y1="0.1" x2="0.62" y2="0.62">
+            <stop offset="0" stop-color="#fffdf6" />
+            <stop offset="0.72" stop-color="#f1e8d6" />
+            <stop offset="1" stop-color="#cdbfa6" />
+          </linearGradient>
+        </defs>
+        <path class="altta" d="M120 14 120 120 14 120Z" />
+        <path class="golge" d="M119 13Q60 22 24 30 16 74 13 119Z" />
+        <path class="kivrim" d="M120 12Q70 16 32 32 16 70 12 120 60 66 120 12Z" fill="url(#kg)" />
+        <g class="gozler">
+          <g transform="translate(43 56)">
+            <ellipse rx="8.5" ry="10.5" />
+            <circle class="bebek" r="4.4" />
+          </g>
+          <g transform="translate(66 40)">
+            <ellipse rx="8.5" ry="10.5" />
+            <circle class="bebek" r="4.4" />
+          </g>
+          <path class="agiz" d="M54 68Q62 69 66 60" />
+        </g>
+      </svg>
+    </button>
+    <noscript>Bu kâğıt JavaScript olmadan katlanmıyor.</noscript>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-# main dalına her yüklemede sekiz siteyi sınar, derler ve GitHub Pages'e koyar
+# main dalına her yüklemede dokuz siteyi sınar, derler ve GitHub Pages'e koyar
 name: Yayın
 
 on:
@@ -29,7 +29,7 @@ jobs:
       - name: Siteleri sına ve derle
         run: |
           mkdir -p _site
-          for d in nokta ag tesaduf su saniye aktarma yedi yok; do
+          for d in nokta kat ag tesaduf su saniye aktarma yedi yok; do
             echo "::group::$d"
             (cd "$d" && npm ci && npm test && npm run build)
             cp -R "$d/dist" "_site/$d"

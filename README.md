@@ -1,6 +1,6 @@
 # Beni şaşırt
 
-Sekiz küçük site. Hepsi aynı cümleyle başladı: "Beni şaşırt."
+Dokuz küçük site. Hepsi aynı cümleyle başladı: "Beni şaşırt."
 
 Tek kural vardı: hiçbiri bir öncekine benzemeyecek.
 
@@ -11,6 +11,14 @@ Tek kural vardı: hiçbiri bir öncekine benzemeyecek.
 Bir cümlenin sonundaki noktanın içine düşersen ne görürsün? Site "Bu sitede görülecek hiçbir şey yok." diye başlıyor. Kaydırınca o noktanın içinden bir kara deliğe, derin denize, bir çini duvarına, bir ayçiçeğine giriyorsun. Her dünya, bir öncekinin içindeki bir noktada saklı.
 
 **[Nokta'yı aç](https://mucahitkrktk.github.io/surprise-me/nokta/)**
+
+## Kat
+
+![Kat](kapak/kat.jpg)
+
+Bir kâğıdı kaç kez katlayabilirsin? Site "Bu sayfayı ikiye katla." diye başlıyor ve kaydırınca sayfanın kendisi katlanıyor. 14. katta senin boyunda, 23. katta gökdelenden uzun, 42. katta Ay'da. Her durak ayrı bir kâğıt işi: origami, açılır kitap, buruşuk dağ, ışık kutusu, gazete baskısı. Birinden öbürüne kâğıdı katlayarak, buruşturarak, yırtarak ya da yakarak geçiyorsun.
+
+**[Kat'ı aç](https://mucahitkrktk.github.io/surprise-me/kat/)**
 
 ## Ağ
 
@@ -83,4 +91,4 @@ npm install
 npm run dev -- --open
 ```
 
-Başka bir siteyi açmak için `nokta` yerine `ag`, `tesaduf`, `su`, `saniye`, `aktarma`, `yedi` ya da `yok` yaz. Her klasörün README dosyasında o sitenin ayrıntıları var.
+Başka bir siteyi açmak için `nokta` yerine `kat`, `ag`, `tesaduf`, `su`, `saniye`, `aktarma`, `yedi` ya da `yok` yaz. Her klasörün README dosyasında o sitenin ayrıntıları var.
