@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Yedi Kapı: dünyanın yedi harikası, tek yürüyüş</title>
+    <meta
+      name="description"
+      content="Petra’nın kapısından girip Kolezyum’a, oradan Çin Seddi’ne çıkıyorsun. Yedi harika, gerçek ölçüleriyle, hiç kesilmeyen tek bir yürüyüşte."
+    />
+    <meta name="theme-color" content="#17100c" />
+    <link rel="icon" href="./yedi.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <svg id="olcu" aria-hidden="true"></svg>
+    <div id="adlar" aria-hidden="true"></div>
+    <div id="kunye"><b id="k-ad"></b><span id="k-saat"></span></div>
+    <main id="yol">
+      <section id="kapak">
+        <h1>Yedi Kapı</h1>
+        <p>
+          Yedi harikanın yedi gerçek kapısı var. Bu yürüyüşte her biri bir sonrakine açılıyor: Petra’da girip
+          Roma’da çıkıyorsun.
+        </p>
+        <button type="button" id="basla" disabled><span>Taşlar diziliyor</span></button>
+        <small>Kaydırarak yürü ya da bırak kendi yürüsün.</small>
+      </section>
+      <div id="yazilar"></div>
+    </main>
+    <button type="button" id="oyun" hidden></button>
+    <button type="button" id="oyun2" hidden></button>
+    <nav id="kapilar" aria-label="Kapılar, birbirine göre gerçek boylarında"></nav>
+    <div id="araclar">
+      <button type="button" id="yuru" aria-pressed="false" aria-label="Kendi yürüsün">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="oyna" d="M6 3.500v13l11-6.500z" />
+          <path class="dur" d="M5 3.500h3.600v13H5zM11.400 3.500H15v13h-3.600z" />
+        </svg>
+      </button>
+      <button type="button" id="ses" aria-pressed="false" aria-label="Ses">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z" />
+          <path class="dalga" d="M15 9c1.700 1.700 1.700 4.300 0 6M17.500 6.500c3 3 3 8 0 11" />
+          <path class="carpi" d="M15.500 9.500l5 5M20.500 9.500l-5 5" />
+        </svg>
+      </button>
+      <button type="button" id="simdi" aria-pressed="false">Şu anki güneş</button>
+      <button type="button" id="bekci" aria-expanded="false" aria-controls="sohbet">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="8" cy="8" r="4.500" />
+          <path d="M11.300 11.300L20 20M16.500 16.500l2.500-2.500M13.800 13.800l2-2" /></svg
+        ><span>Bekçiye sor</span>
+      </button>
+    </div>
+    <aside id="sohbet" hidden aria-label="Bekçi ile sohbet">
+      <header>
+        <strong>Bekçi</strong><small>Yedi anahtar onda</small
+        ><button type="button" id="sohbet-kapat" aria-label="Kapat">×</button>
+      </header>
+      <div id="akis" role="log" aria-live="polite"></div>
+      <div id="oneriler"></div>
+      <form id="sor">
+        <input
+          id="soru"
+          autocomplete="off"
+          maxlength="160"
+          placeholder="Hangisi en yüksek?"
+          aria-label="Bekçiye yaz"
+        /><button>Sor</button>
+      </form>
+    </aside>
+    <p id="bekle" role="status" hidden>Sıradaki kapının taşları geliyor</p>
+    <div id="perde" aria-hidden="true"></div>
+    <noscript><p style="padding:2rem">Bu yürüyüş JavaScript ile çalışıyor.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

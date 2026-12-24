@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nokta.</title>
+    <meta
+      name="description"
+      content="Bu sitede görülecek hiçbir şey yok. Yalnızca bir nokta, onun içinde yedi dünya."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Nokta." />
+    <meta property="og:description" content="Bu sitede görülecek hiçbir şey yok." />
+    <link rel="icon" href="/nokta.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <canvas id="kagit" aria-hidden="true"></canvas>
+    <div id="yol" aria-hidden="true"></div>
+
+    <main id="metin">
+      <h1 class="gizli">Bu sitede görülecek hiçbir şey yok.</h1>
+
+      <section class="dunya karadelik" aria-label="Kara delik">
+        <div class="an sol" data-bas="0" data-son="0.2">
+          <h2>Buradan ışık bile çıkamıyor</h2>
+          <p>Sen çıkacaksın ama. İçinden geçerek.</p>
+        </div>
+        <div class="an sag" data-bas="0.24" data-son="0.46">
+          <p class="dev">9 mm</p>
+          <p>
+            Dünya’yı bu yarıçapa kadar sıkıştırabilseydin kara deliğe dönüşürdü. Bir bilye. Denizler, dağlar
+            ve herkes içinde.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.5" data-son="0.72">
+          <p>
+            Üstte gördüğün parlak kemer, diskin <b>arka tarafı</b>. Kütle çekimi ışığı öyle büküyor ki kara
+            deliğin arkasını da önünden görüyorsun.
+          </p>
+        </div>
+        <div class="an orta" data-bas="0.76" data-son="1">
+          <p class="dev uzayan" id="uzayan">Spagettileşme</p>
+          <p>Yaklaştıkça ayakların başından kuvvetli çekilir, uzarsın. Bilimdeki adı gerçekten bu.</p>
+        </div>
+      </section>
+
+      <section class="dunya deniz" aria-label="Derin deniz">
+        <p id="derinlik" aria-hidden="true"><span>0</span> m</p>
+        <div class="an sol" data-bas="0" data-son="0.17">
+          <h2>Güneş seninle 200 metre gelir</h2>
+          <p>Sonra vedalaşırsınız.</p>
+        </div>
+        <div class="an sag" data-bas="0.21" data-son="0.38">
+          <p>1.000 metreden aşağıya gün ışığı hiç inmez. Burada gördüğün her ışığı bir canlı yakıyor.</p>
+        </div>
+        <div class="an sol" data-bas="0.42" data-son="0.58">
+          <p class="dev">%76</p>
+          <p>Açık suda gözlenen hayvanların kendi ışığını üretebilen kısmı. Karanlık olan biziz.</p>
+        </div>
+        <div class="an sag" data-bas="0.63" data-son="0.78">
+          <p>Bak, küçük, sıcak bir ışık.<br />Yaklaşmak istiyorsun, değil mi?</p>
+        </div>
+        <div class="an sol" data-bas="0.87" data-son="1">
+          <p class="dev">O da onu istiyordu.</p>
+        </div>
+      </section>
+
+      <section class="dunya cini" aria-label="Çini">
+        <div class="an sol zeminli" data-bas="0" data-son="0.18">
+          <h2>Sonsuzluğu duvara dizmişler</h2>
+          <p>
+            Bir yıldız, bir haç. Selçuklular 1230’larda Kubadabad Sarayı’nı bu ikiliyle kapladı; aralarında
+            hiç boşluk kalmaz.
+          </p>
+        </div>
+        <div class="an sag zeminli" data-bas="0.22" data-son="0.4">
+          <p class="dev">17</p>
+          <p>
+            Bir deseni tekrar ederek düzlemi kaplamanın tam 17 ayrı yolu var. On sekizincisi yok: 1891’de
+            kanıtlandı.
+          </p>
+        </div>
+        <div class="an sol zeminli" data-bas="0.45" data-son="0.76">
+          <h3>Şimdi sen çiz</h3>
+          <p>Attığın her çizgi sekize katlanıp bütün duvara geçer.</p>
+          <canvas id="motif" width="512" height="512" role="img" aria-label="Motif çizim alanı"></canvas>
+          <div class="arac" id="boyalar" role="group" aria-label="Sır rengi"></div>
+        </div>
+      </section>
+
+      <section class="dunya aycicegi" aria-label="Ayçiçeği">
+        <div class="an ust" data-bas="0" data-son="0.18">
+          <h2>Matematik bazen sarı açar</h2>
+          <p>Her yeni çekirdek, bir öncekinden aynı açıyla dönüp yerleşir. Kural bu kadar.</p>
+        </div>
+        <div class="an sol" data-bas="0.3" data-son="0.62">
+          <p class="dev"><output id="aci">137,5</output>°</p>
+          <p>Bu açıda hiçbir çekirdek ötekinin önünü kapatmaz. Bir de sen bozmayı dene.</p>
+          <label class="surgu"
+            ><span class="gizli">Çekirdek açısı</span
+            ><input id="aci-surgu" type="range" min="130" max="145" step="0.01" value="137.51"
+          /></label>
+          <button type="button" id="aci-don">Altın açıya dön</button>
+        </div>
+        <div class="an sag" data-bas="0.66" data-son="0.86">
+          <h3>34 sola, 55 sağa</h3>
+          <p>
+            Spiralleri sayarsan neredeyse hep yan yana iki Fibonacci sayısı çıkar. Çiçek saymayı bilmiyor,
+            yalnızca sıkışmamaya çalışıyor.
+          </p>
+        </div>
+      </section>
+
+      <section class="dunya sehir" aria-label="1 bitlik şehir">
+        <div class="an alt" data-bas="0" data-son="0.2">
+          <h2>Bu şehirde yalnızca iki renk var</h2>
+          <p>Ara tonları gözün uyduruyor.</p>
+        </div>
+        <div class="an alt" data-bas="0.24" data-son="0.46">
+          <p>
+            Galata Kulesi 1348’den beri burada. Zindan oldu, yangın gözcüsü oldu. Şimdi fotoğraf oluyor:
+            <b><output id="kb">0</output> KB</b>, şu an gördüğün karenin tamamı.
+          </p>
+        </div>
+        <div class="an alt" data-bas="0.5" data-son="0.78">
+          <h3>Kaç piksele kadar İstanbul?</h3>
+          <label class="surgu"
+            ><span class="gizli">Piksel boyu</span
+            ><input id="piksel" type="range" min="1" max="26" step="1" value="3"
+          /></label>
+          <button type="button" id="palet">Rengi değiştir</button>
+        </div>
+      </section>
+
+      <section class="dunya ses" aria-label="Sesin şekli">
+        <div class="an sol" data-bas="0" data-son="0.18">
+          <h2 id="titreyen">Bu kumu ses çiziyor</h2>
+        </div>
+        <div class="an sag" data-bas="0.22" data-son="0.4">
+          <p>
+            1787’de Ernst Chladni metal plakaya kum serpti, kenarına keman yayı sürdü. Kum, plakanın
+            titremeyen yerlerine kaçtı. İlk kez biri sesi gördü.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.44" data-son="0.72">
+          <p class="dev"><output id="hz">200</output> Hz</p>
+          <label class="surgu"
+            ><span class="gizli">Frekans</span
+            ><input id="frekans" type="range" min="0" max="1" step="0.001" value="0"
+          /></label>
+          <button type="button" id="ses-plaka">Plakayı duy</button>
+        </div>
+        <div class="an sag" data-bas="0.76" data-son="0.93">
+          <p>
+            Napolyon bu desenleri açıklayana ödül koydurdu. 1816’da ödülü Sophie Germain aldı. Matematiği “Bay
+            LeBlanc” imzasıyla, mektuplaşarak öğrenmişti.
+          </p>
+        </div>
+      </section>
+
+      <section class="dunya atom" aria-label="Atom">
+        <div class="an sol" data-bas="0.04" data-son="0.22">
+          <h2>Neredeyse hiçbir şey</h2>
+          <p>
+            Bu bir hidrojen atomu. Noktalar, elektronun çıkabileceği yerler: sık olan yerde olasılık yüksek.
+          </p>
+        </div>
+        <div class="an sag" data-bas="0.27" data-son="0.46">
+          <p class="dev">300 m</p>
+          <p>
+            Çekirdeği 1 santimlik bir bilye yapsaydık elektron ortalama bu kadar uzakta dolaşırdı. Arası boş.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.5" data-son="0.72">
+          <h3>Elektron nerede?</h3>
+          <p>Bakmadığın sürece her yerde biraz. Bakarsan tek bir yerde.</p>
+          <button type="button" id="olc">Ölç</button>
+        </div>
+        <div class="an sag" data-bas="0.77" data-son="0.97">
+          <p>
+            İçimizdeki bütün boşluğu alsak 8 milyar insan bir küp şekere sığardı. Tersinden bak: kâğıttaki tek
+            bir noktada katrilyonlarca atom var.
+          </p>
+        </div>
+      </section>
+
+      <section class="kapanis" id="kapanis" aria-label="Son" inert>
+        <h2 class="gizli">Meğer bir noktada her şey varmış.</h2>
+        <p id="ozet"></p>
+        <button type="button" id="bastan">Baştan düş</button>
+      </section>
+    </main>
+
+    <nav id="gezgin" aria-label="Dünyalar"></nav>
+    <button type="button" id="ses-dugme" aria-pressed="false">Sesi aç</button>
+
+    <button
+      type="button"
+      id="nokta"
+      tabindex="-1"
+      aria-label="Nokta ile konuş"
+      aria-expanded="false"
+      aria-controls="sohbet"
+    >
+      <canvas aria-hidden="true"></canvas>
+    </button>
+    <div id="balon" role="status"></div>
+    <section id="sohbet" aria-label="Nokta ile sohbet" hidden>
+      <button type="button" id="sohbet-kapat" aria-label="Sohbeti kapat">Kapat</button>
+      <div id="akis" role="log" aria-live="polite"></div>
+      <div id="oneriler"></div>
+      <form id="sor" autocomplete="off">
+        <label for="soru" class="gizli">Nokta’ya yaz</label>
+        <input id="soru" type="text" maxlength="160" placeholder="Nokta’ya yaz" enterkeyhint="send" />
+        <button type="submit">Gönder</button>
+      </form>
+    </section>
+    <noscript>Bu sitede görülecek hiçbir şey yok. JavaScript kapalıyken gerçekten yok.</noscript>
+  </body>
+</html>

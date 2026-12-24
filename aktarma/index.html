@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Aktarma: on araç, tek plan, bir kedi</title>
+    <meta
+      name="description"
+      content="Beşiktaş durağından binip İstanbul’un bütün ulaşım ağlarını tek plan çekimde geziyoruz."
+    />
+    <meta name="theme-color" content="#f5b800" />
+    <link rel="icon" href="./aktarma.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="led" role="status" aria-live="off">
+      <b id="led-hat">BEŞİKTAŞ</b><span id="led-yazi">Kartınızı okutunuz</span><i id="led-saat">07.10</i>
+    </div>
+    <main id="yol">
+      <section id="kapak" class="acik">
+        <h1>Aktarma</h1>
+        <p>
+          Beşiktaş’tan binip Beşiktaş’ta ineceğiz. Arada on araç, iki kıta ve bir deniz dibi var. Kamera hiç
+          kesmeyecek.
+        </p>
+        <button type="button" id="kart">
+          <span class="cip" aria-hidden="true"></span><strong>Kartını bas</strong
+          ><small>Bakiye: 9 aktarma</small>
+        </button>
+      </section>
+      <div id="levhalar"></div>
+    </main>
+    <div id="balon" role="status" aria-live="polite"></div>
+    <nav id="hat" aria-label="Hat haritası">
+      <button type="button" id="surdur" aria-pressed="false" aria-label="Kendi gitsin">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="oyna" d="M6 3.5v13l11-6.5z" />
+          <path class="dur" d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z" />
+        </svg>
+      </button>
+      <div id="serit"></div>
+    </nav>
+    <div id="araclar">
+      <button type="button" id="ses" aria-pressed="false" aria-label="Ses">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z" />
+          <path class="dalga" d="M15 9c1.700 1.700 1.700 4.300 0 6M17.500 6.500c3 3 3 8 0 11" />
+          <path class="carpi" d="M15.500 9.500l5 5M20.500 9.500l-5 5" />
+        </svg></button
+      ><button type="button" id="akbil" aria-expanded="false" aria-controls="sohbet">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#ef8a2b" d="M8 5l10 8h12l10-8v21c0 9-7 16-16 16S8 35 8 26z" />
+          <path fill="#fff3e0" d="M24 27c6 0 9 3 9 7s-4 8-9 8-9-4-9-8 3-7 9-7z" />
+          <circle cx="17" cy="23" r="3" fill="#1d2a1e" />
+          <circle cx="31" cy="23" r="3" fill="#1d2a1e" />
+          <path fill="#e4571b" d="M22 29h4l-2 2.500z" />
+          <path stroke="#c8641a" stroke-width="2.500" d="M24 14v5M20 14.500v3.500M28 14.500v3.500" /></svg
+        ><span>Akbil’e sor</span>
+      </button>
+    </div>
+    <aside id="sohbet" hidden aria-label="Akbil ile sohbet">
+      <header>
+        <strong>Akbil</strong><small>Durak kedisi, her hatta geçerli</small
+        ><button type="button" id="sohbet-kapat" aria-label="Kapat">×</button>
+      </header>
+      <div id="akis" role="log" aria-live="polite"></div>
+      <div id="oneriler"></div>
+      <form id="sor">
+        <input
+          id="soru"
+          autocomplete="off"
+          maxlength="160"
+          placeholder="Taksim’e nasıl giderim?"
+          aria-label="Akbil’e yaz"
+        /><button>Gönder</button>
+      </form>
+    </aside>
+    <div id="perde" aria-hidden="true"></div>
+    <noscript><p style="padding:2rem">Bu yolculuk JavaScript ile çalışıyor.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

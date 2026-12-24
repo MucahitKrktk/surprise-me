@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Yok</title>
+    <meta name="description" content="Göreceklerinin çoğu ekranda yok." />
+    <link rel="icon" href="./yok.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="kart">
+      <canvas id="tuval" aria-hidden="true"></canvas>
+      <div id="tara" aria-hidden="true"></div>
+    </main>
+    <section id="serit">
+      <p id="yazi" aria-live="polite"></p>
+      <div id="sag">
+        <div id="dugme"></div>
+        <nav id="halka" aria-label="Kartlar"></nav>
+      </div>
+    </section>
+    <div id="olcer" aria-hidden="true"><i></i><b></b></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

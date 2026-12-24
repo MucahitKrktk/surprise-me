@@ -1,0 +1,161 @@
+:root {
+  --koyu: #1b1464;
+  --kirmizi: #e0123a;
+  font-family: 'Rubik Variable', system-ui, sans-serif;
+  color: var(--koyu);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #ffc6d3;
+  overscroll-behavior: none;
+}
+.gizli {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  font-size: 16px;
+}
+[hidden] {
+  display: none !important;
+}
+#tank {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+#tank.tutar {
+  cursor: grab;
+}
+#tank.tuttu {
+  cursor: grabbing;
+}
+:focus-visible {
+  outline: 3px solid var(--koyu);
+  outline-offset: 3px;
+}
+.sahnede {
+  position: fixed;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  touch-action: manipulation;
+}
+#soz {
+  position: fixed;
+  left: 172px;
+  top: 26px;
+  max-width: min(31ch, calc(100vw - 540px));
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 500;
+  text-wrap: balance;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#soz.gider {
+  opacity: 0;
+}
+#dugmeler {
+  position: fixed;
+  right: 66px;
+  top: 24px;
+  display: flex;
+  gap: 8px;
+}
+#dugmeler button {
+  font: 600 15px 'Rubik Variable';
+  min-height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--koyu);
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#dugmeler button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--koyu);
+}
+#dugmeler button:active {
+  translate: 0 1px;
+}
+#cetvel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  pointer-events: none;
+  overflow: hidden;
+}
+#cetvel i {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  width: 12px;
+  background: var(--koyu);
+}
+#cetvel i.b {
+  width: 24px;
+}
+#cetvel i.b::before {
+  content: attr(data-l);
+  position: absolute;
+  right: 30px;
+  top: -9px;
+  font: 600 14px/20px 'Rubik Variable';
+  font-variant-numeric: tabular-nums;
+}
+#litre {
+  position: fixed;
+  right: 0;
+  top: 0;
+  padding: 5px 9px 5px 14px;
+  background: var(--koyu);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%);
+}
+@media (max-width: 760px) {
+  #soz {
+    left: 106px;
+    top: 18px;
+    max-width: none;
+    right: 18px;
+    font-size: 17px;
+  }
+  #dugmeler {
+    left: 106px;
+    right: 14px;
+    top: 78px;
+    flex-wrap: wrap;
+  }
+  #dugmeler button {
+    padding: 0 13px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 430px) and (pointer: fine) {
+  #soz {
+    font-size: 15px;
+  }
+}

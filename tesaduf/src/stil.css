@@ -1,0 +1,541 @@
+:root {
+  --yazi: #fff;
+  --koyu: #191430;
+  --kesik: #e8563f;
+  --kenar: clamp(18px, 2.6vw, 44px);
+  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  color: var(--yazi);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #1a1f45;
+  overscroll-behavior: none;
+}
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+#sahne {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+button {
+  font: inherit;
+  font-weight: 650;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffc233;
+  color: var(--koyu);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.sade {
+  background: var(--koyu);
+  color: #fff;
+}
+button[aria-pressed='true'] {
+  background: #ffc233;
+  color: var(--koyu);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.yakin #anlat .sade {
+  background: #3b3366;
+}
+button:active {
+  translate: 0 1px;
+}
+:focus-visible {
+  outline: 3px solid #ffc233;
+  outline-offset: 3px;
+}
+#anlat {
+  position: fixed;
+  left: var(--kenar);
+  top: var(--kenar);
+  width: min(21vw, 330px);
+  pointer-events: none;
+  transition: color 0.6s;
+}
+#anlat button,
+#anlat form {
+  pointer-events: auto;
+}
+#saat {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Anybody Variable';
+  font-variant-numeric: tabular-nums;
+}
+#saat-y {
+  font-size: clamp(54px, 7.2vw, 118px);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+#saat-n {
+  font-family: 'Instrument Sans Variable';
+  font-size: 15px;
+  font-weight: 550;
+  margin-top: 10px;
+  min-height: 1.3em;
+}
+#soz {
+  margin-top: 20px;
+}
+body:not(.yakin) #soz,
+body:not(.yakin) #adlar {
+  background: var(--koyu);
+  color: #fff;
+  padding: 13px 16px 15px;
+  border-radius: 8px;
+}
+#kim {
+  font-size: clamp(20px, 1.7vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+#ne {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.42;
+  margin-top: 7px;
+  text-wrap: pretty;
+}
+#ne + p,
+#ne p + p {
+  margin-top: 0.7em;
+}
+#soz-dugme {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+#adlar {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#adlar b {
+  font-family: 'Shantell Sans Variable';
+  font-weight: 600;
+  font-size: 17px;
+}
+#anlat form {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#anlat label {
+  flex: 0 0 100%;
+  font-size: 15px;
+}
+#anlat input {
+  flex: 1;
+  min-width: 0;
+  width: 100px;
+}
+input:not([type='range']) {
+  font: 600 18px 'Shantell Sans Variable';
+  min-height: 44px;
+  border: 0;
+  border-radius: 4px;
+  padding: 0 10px;
+  background: #fffbe9;
+  color: #23306e;
+}
+/* Yakından bakınca anlatım, sahnenin üstüne koyu bir levhada durur */
+.yakin #anlat {
+  background: var(--koyu);
+  color: #fff !important;
+  padding: 20px 22px 22px;
+  border-radius: 8px;
+  width: min(27vw, 380px);
+}
+.yakin #saat-y {
+  font-size: 44px;
+}
+.yakin #saat {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+.yakin #saat-n {
+  margin: 0;
+}
+.yakin #soz {
+  margin-top: 14px;
+}
+
+#ziller {
+  position: fixed;
+  right: var(--kenar);
+  top: var(--kenar);
+  background: #c3c8cc;
+  padding: 14px;
+  border-radius: 6px;
+  width: 212px;
+  box-shadow:
+    inset 0 0 0 2px #dfe3e5,
+    0 3px 0 #8d9499;
+  color: var(--koyu);
+}
+#ziller::before,
+#ziller::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8d9499;
+}
+#ziller::before {
+  left: 5px;
+}
+#ziller::after {
+  right: 5px;
+}
+#zil-l {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+#zil-l li {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+.etiket {
+  all: unset;
+  box-sizing: border-box;
+  background: #fffbe9;
+  height: 38px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  font: 600 16px/1 'Shantell Sans Variable';
+  cursor: pointer;
+  color: #22306e;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #a7adb2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.etiket:focus-visible {
+  outline: 3px solid var(--koyu);
+  outline-offset: 1px;
+}
+.etiket[aria-current='true'] {
+  background: #ffd45e;
+}
+.zil {
+  min-height: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: #2a2c33;
+  box-shadow:
+    0 0 0 3px #eef0f1,
+    0 0 0 4px #8d9499;
+  position: relative;
+  justify-self: center;
+}
+.zil::after {
+  content: '';
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  background: #55585f;
+  transition: background 0.3s;
+}
+.zil.yanik::after {
+  background: #ffb52e;
+}
+.zil:active::after {
+  background: #fff;
+}
+#sen-ad {
+  width: 100%;
+  height: 38px;
+  min-height: 0;
+  border-radius: 2px;
+  font-size: 16px;
+  padding: 0 9px;
+}
+#sen-ad::placeholder {
+  color: #6d76a3;
+}
+
+#alt {
+  position: fixed;
+  left: var(--kenar);
+  right: var(--kenar);
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#serit {
+  flex: 1;
+  position: relative;
+  height: 44px;
+  min-width: 0;
+}
+#serit-gok {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px var(--koyu);
+}
+#serit-s {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#serit-s i {
+  position: absolute;
+  top: 14px;
+  translate: -50% 0;
+  font: 600 13px/16px 'Instrument Sans Variable';
+  color: #fff;
+}
+#serit-s i.g {
+  color: var(--koyu);
+}
+#zaman {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  cursor: ew-resize;
+  margin: 0;
+}
+#zaman::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 56px;
+  border-radius: 4px;
+  background: #ffc233;
+  box-shadow: 0 0 0 3px var(--koyu);
+}
+#zaman::-moz-range-thumb {
+  width: 12px;
+  height: 56px;
+  border: 0;
+  border-radius: 4px;
+  background: #ffc233;
+  box-shadow: 0 0 0 3px var(--koyu);
+}
+
+#balon,
+#isaret {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#balon {
+  background: #fffbe9;
+  color: var(--koyu);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.28;
+  padding: 10px 14px;
+  border-radius: 8px;
+  max-width: min(300px, 74vw);
+  z-index: 3;
+  text-wrap: balance;
+}
+#balon::after {
+  content: '';
+  position: absolute;
+  left: var(--uc, 50%);
+  bottom: -9px;
+  width: 18px;
+  height: 10px;
+  translate: -50% 0;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 40% 100%);
+}
+#isaret {
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-top: 12px solid #ffc233;
+  border-bottom: 0;
+}
+.acik {
+  opacity: 1 !important;
+}
+#roman {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  max-width: min(560px, 92vw);
+  max-height: 88vh;
+  overflow: visible;
+}
+#roman::backdrop {
+  background: rgb(14 10 32 / 0.72);
+}
+.sayfa {
+  background: #fffdf2;
+  color: #1c1c28;
+  padding: 44px 44px 50px;
+  font:
+    16px/1.75 ui-monospace,
+    'Courier New',
+    monospace;
+  rotate: -1.2deg;
+  max-height: 70vh;
+  overflow: auto;
+}
+.sayfa h2 {
+  font: inherit;
+  text-align: center;
+  margin-bottom: 1.6em;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.sayfa p + p {
+  margin-top: 0.9em;
+}
+#roman-k {
+  margin: 18px auto 0;
+  display: block;
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  #anlat {
+    width: auto;
+    right: var(--kenar);
+    top: max(14px, env(safe-area-inset-top));
+  }
+  #saat {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+  #saat-y {
+    font-size: 52px;
+  }
+  #saat-n {
+    margin: 0;
+  }
+  #soz {
+    margin-top: 10px;
+  }
+  #ne {
+    font-size: 16px;
+    line-height: 1.36;
+  }
+  #kim {
+    font-size: 19px;
+  }
+  #adlar {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  #adlar b {
+    font-size: 15px;
+  }
+  .yakin #anlat {
+    width: auto;
+    padding: 14px 16px 16px;
+  }
+  #ziller {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 112px);
+    width: auto;
+    border-radius: 0;
+    padding: 10px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #ziller::before,
+  #ziller::after {
+    display: none;
+  }
+  #zil-l {
+    display: flex;
+    gap: 14px;
+  }
+  #zil-l li {
+    grid-template-columns: auto 44px;
+    flex: none;
+  }
+  #sen-ad {
+    width: 130px;
+  }
+  #zil-l li:last-child {
+    order: -1;
+  }
+  #alt {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #serit {
+    flex: 0 0 100%;
+    order: -1;
+  }
+  #alt button {
+    flex: 1 1 auto;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 700px) and (min-width: 821px) {
+  #ziller {
+    padding: 10px;
+  }
+  #zil-l {
+    gap: 3px;
+  }
+  .etiket,
+  #sen-ad {
+    height: 32px;
+  }
+  .zil {
+    width: 32px;
+    height: 32px;
+  }
+  .zil::after {
+    inset: 9px;
+  }
+}

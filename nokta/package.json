@@ -1,0 +1,26 @@
+{
+  "name": "nokta",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^5.3.1",
+    "@fontsource-variable/doto": "^5.3.1",
+    "@fontsource-variable/kufam": "^5.3.1",
+    "@fontsource-variable/league-gothic": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/pixelify-sans": "^5.3.1",
+    "@fontsource/caprasimo": "^5.3.1",
+    "@fontsource/poiret-one": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

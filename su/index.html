@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bu pencere su dolu</title>
+    <meta
+      name="description"
+      content="Tarayıcı penceren bir akvaryum. Tutup sallayabilir, daraltıp taşırabilir, yanına bir pencere daha açabilirsin."
+    />
+    <meta name="theme-color" content="#ffc6d3" />
+    <link rel="icon" href="/balik.svg" />
+  </head>
+  <body>
+    <h1 id="baslik" class="gizli">Bu pencere su dolu.</h1>
+    <canvas
+      id="tank"
+      role="img"
+      aria-label="Su dolu bir akvaryum, içinde turuncu bir Japon balığı yüzüyor."
+    ></canvas>
+    <button id="musluk" class="sahnede" aria-pressed="false" aria-label="Musluğu aç"></button>
+    <button id="tipa" class="sahnede" aria-label="Tıpayı çek"></button>
+    <p id="soz" aria-live="polite"></p>
+    <div id="dugmeler">
+      <button id="pencere">Bir pencere daha</button>
+      <button id="yaz" hidden>Harf at</button>
+      <button id="ses" aria-pressed="false">Sesi aç</button>
+    </div>
+    <div id="cetvel" aria-hidden="true"></div>
+    <p id="litre"></p>
+    <input
+      id="klavye"
+      class="gizli"
+      aria-label="Suya harf at"
+      autocomplete="off"
+      autocapitalize="characters"
+      tabindex="-1"
+    />
+    <noscript>Bu pencere JavaScript olmadan boş.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

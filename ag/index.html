@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ağ</title>
+    <meta
+      name="description"
+      content="Aşağı kaydırdıkça gözünün önünde Türkçe öğrenen, gerçek bir yapay sinir ağı."
+    />
+    <meta name="theme-color" content="#b0101c" />
+    <link rel="icon" href="/ag.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="sahne" aria-hidden="true"></canvas>
+    <canvas id="ses-yazi" aria-hidden="true"></canvas>
+
+    <header id="ust">
+      <a href="#b0" id="ad">Ağ</a>
+      <p id="sayac" aria-hidden="true">
+        <span><b id="adim">0</b> adım</span><span><b id="kayip">3,59</b> hata</span>
+      </p>
+      <button id="ses" aria-pressed="false">Sesi aç</button>
+    </header>
+    <nav id="ip" aria-label="Bölümler"></nav>
+
+    <main>
+      <section id="b0" data-ad="Doğum">
+        <div class="sahnelik">
+          <div class="yazi" id="dogum">
+            <h1>Az önce doğdu.</h1>
+            <p id="dogum-not">
+              Bu gerçek bir yapay sinir ağı. İçinde 342.624 rastgele sayı var, tek kelime Türkçe bilmiyor.
+              Aşağı kaydır, öğrensin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="b1" data-ad="Harfler">
+        <div class="sahnelik">
+          <div class="yazi">
+            <h2>Başa saralım. Harfleri nereye koyacağını bilmiyordu.</h2>
+            <p>Her harf onun için uzayda bir nokta. İlk başta hepsi rastgele bir yerde duruyor.</p>
+            <p class="gec" data-gec=".5">
+              Metin okudukça yerlerini değiştirdi. Kimse ona ünlü harf diye bir şey anlatmadı.
+              <em>Kırmızılara</em> bak: onları kendisi bir yana topladı.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="b2" data-ad="Dikkat">
+        <div class="sahnelik">
+          <div class="yazi">
+            <h2>Bir şey yaz. Nereye baktığını gör.</h2>
+            <p>
+              Sıradaki harfi tahmin etmek için geriye bakar. Her yay, bir harfin önceki bir harfe verdiği
+              gerçek dikkat. Üç renk, ağın üç katı.
+            </p>
+            <form id="cumle-form">
+              <label for="cumle">Cümlen</label
+              ><input
+                id="cumle"
+                maxlength="34"
+                value="kedi sessizce ka"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </form>
+            <p class="kucuk" id="sirada-ad">Ona göre sıradaki harf</p>
+            <div id="sirada" role="group" aria-labelledby="sirada-ad"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="b3" data-ad="Göz">
+        <canvas id="cizim" aria-label="Çizim alanı"></canvas>
+        <ol id="siniflar" aria-hidden="true"></ol>
+        <div class="sahnelik">
+          <div class="yazi">
+            <h2>Şimdi ona bir şey çiz.</h2>
+            <p id="goz-not">
+              Ev, kalp, yıldız, balık, güneş, göz, ağaç, kedi, çiçek ya da gemi. Çizgin 400 ilmeğe iner,
+              oradan ipliklere yayılır.
+            </p>
+            <p id="goz-soz" role="status"></p>
+            <div class="dugmeler">
+              <button id="kandir">Kandır</button><button id="sil" class="sade">Sil</button
+              ><button id="ornek" class="sade">Örnek çiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="b4" data-ad="Hayal">
+        <div class="sahnelik">
+          <div class="yazi">
+            <h2>Tozdan hayal kuruyor.</h2>
+            <p>Başta yalnızca rastgele noktalar var. Ağ her noktaya tek bir şey söyler: şimdi şu yöne git.</p>
+            <p class="gec" data-gec=".45">
+              Gördüğün her iplik, bir noktanın gerçekten yürüdüğü yol. Aynı hayal iki kez kurulmaz. İki şey
+              seçersen ikisini birden hayal etmeye çalışır.
+            </p>
+            <div class="dugmeler" id="hayaller" role="group" aria-label="Ne hayal etsin?"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="b5" data-ad="Sen">
+        <div class="sahnelik">
+          <div class="yazi">
+            <h2>Sıra sende. Rastgele ol.</h2>
+            <p id="sen-not">
+              Sol ya da sağ, aklına ne gelirse. O her seferinde <strong>sen basmadan önce</strong> tahminini
+              yapmış oluyor. Seçimlerin kilime dokunuyor.
+            </p>
+            <div class="secim">
+              <button data-s="0" aria-label="Sol">←</button><button data-s="1" aria-label="Sağ">→</button>
+            </div>
+            <p id="skor" role="status"></p>
+            <div class="dugmeler" id="kilim-son" hidden>
+              <button id="kaydet">Kilimini indir</button
+              ><button id="yeniden" class="sade">Yeniden doku</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="b6" data-ad="İpin ucu">
+        <div class="sahnelik">
+          <div class="yazi" id="son">
+            <h2 id="son-baslik">Aynı iplik. Aynı sayıda sayı.</h2>
+            <p id="son-not">
+              Baştaki karmaşayla bunun arasındaki tek fark, sayıların değeri. Bir kelime ver, gerisini o
+              getirsin.
+            </p>
+            <form id="kelime-form">
+              <label for="kelime">Kelimen</label
+              ><input
+                id="kelime"
+                maxlength="16"
+                placeholder="deniz"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              /><button>Devam ettir</button>
+            </form>
+            <div class="dugmeler">
+              <button id="cek">İpi çek</button><button id="or" hidden>Baştan ör</button>
+            </div>
+            <p class="kucuk" id="cek-not">Basılı tut. Konuşurken içindeki sayılar tek tek sıfırlanır.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <noscript>Bu sayfa çalışmak için JavaScript ister.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

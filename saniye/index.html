@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bir saniye…</title>
+    <meta
+      name="description"
+      content="Bir saniyenin içine doğru kaydır. Yedi dünya var, her biri öncekinden kısa."
+    />
+    <meta name="theme-color" content="#f3e9d4" />
+    <meta property="og:title" content="Bir saniye…" />
+    <meta property="og:description" content="Bir saniyenin içine doğru kaydır." />
+    <link rel="icon" href="/saniye.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="yol" aria-hidden="true"></div>
+    <main>
+      <header id="kapak">
+        <h1>
+          <span id="baslik"
+            >Bir saniye<span id="uc" role="presentation"><i></i><i></i><i></i></span
+          ></span>
+        </h1>
+      </header>
+
+      <section class="dunya ebru" aria-label="Ebru">
+        <div class="an sol" data-bas="0.06" data-son="0.24">
+          <h2>Su üstüne resim</h2>
+          <p>
+            Damla suya değdiği anda açılmaya başlar. Boyaya katılan sığır ödü yüzünden renkler karışmaz,
+            birbirini iter.
+          </p>
+        </div>
+        <div class="an sag" data-bas="0.29" data-son="0.45">
+          <p class="dev">1 kopya</p>
+          <p>Kâğıt teknedeki deseni tek seferde alır ve su boşalır. Aynı ebru ikinci kez yapılamaz.</p>
+        </div>
+        <div class="an alt" data-bas="0.6" data-son="0.86">
+          <h3>Tekne senin</h3>
+          <p>Dokun, boya damlat. Sürükle, desen çek.</p>
+          <div class="arac" id="boyalar" role="group" aria-label="Boya rengi"></div>
+          <button type="button" id="temizle">Suyu değiştir</button>
+        </div>
+      </section>
+
+      <section class="dunya goz" aria-label="Göz">
+        <div class="an sol" data-bas="0.17" data-son="0.34">
+          <h2>Az önce göz kırptın</h2>
+          <p>Dakikada 15–20 kere yapıyorsun. Fark etmiyorsun, çünkü o sırada beynin görüntüyü kısıyor.</p>
+        </div>
+        <div class="an sag" data-bas="0.38" data-son="0.54">
+          <p class="dev">0,3 sn</p>
+          <p>
+            Bir kırpış aşağı yukarı bu kadar sürer. Uyanık geçen bir günde bunların toplamı bir saati
+            aşabilir.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.58" data-son="0.82">
+          <h3>Bakışalım</h3>
+          <p>İlk kırpan kaybeder. Kırpınca düğmeye bas, dürüst ol.</p>
+          <button type="button" id="bakis">Başla</button
+          ><button type="button" id="lamba" aria-pressed="false">Işık tut</button>
+        </div>
+      </section>
+
+      <section class="dunya sut" aria-label="Süt damlası">
+        <div class="an sol" data-bas="0.06" data-son="0.24"><h2>Bir damla süt düşüyor</h2></div>
+        <div class="an sag" data-bas="0.29" data-son="0.48">
+          <p class="dev">50 ms</p>
+          <p>
+            Taç kurulur, dağılır, ortasından bir sütun fırlar. Sen gözünü bir kez kırpana kadar altı kere olup
+            biter.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.53" data-son="0.68">
+          <p>
+            Arthur Worthington bu tacı 1870’lerde kıvılcım ışığında gözüyle yakaladı ve elle çizdi. Kusursuz
+            bakışımlı çiziyordu. Fotoğraf çekmeyi başarınca hiçbirinin öyle olmadığını gördü.
+          </p>
+        </div>
+        <div class="an alt" data-bas="0.71" data-son="0.87">
+          <h3>Zamanı sen tut</h3>
+          <label class="surgu"
+            ><span class="gizli">Damlanın zamanı</span
+            ><input id="sut-zaman" type="range" min="0" max="1" step="0.001" value="0.8"
+          /></label>
+        </div>
+      </section>
+
+      <section class="dunya yildirim" aria-label="Yıldırım">
+        <div class="an sol" data-bas="0.09" data-son="0.27">
+          <h2>Yolunu arıyor</h2>
+          <p>
+            Yere inen bu soluk kola öncü denir. Yaklaşık 50’şer metrelik adımlarla iner, her adımda durup yeni
+            yön seçer.
+          </p>
+        </div>
+        <div class="an sag" data-bas="0.32" data-son="0.5">
+          <p>
+            Yağmur damlaları neredeyse yerinde duruyor. Öncünün bulutla yer arasını geçmesi 20 milisaniye.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.55" data-son="0.7">
+          <p id="ipucu">Fareni gezdir. Nereye düşeceğine henüz karar vermedi.</p>
+        </div>
+        <div class="an sol" data-bas="0.78" data-son="0.93">
+          <p class="dev">30.000 °C</p>
+          <p>
+            Parlak olan, yerden buluta koşar. Güneş’in yüzeyinden beş kat sıcak, kanalı ise parmak
+            kalınlığında.
+          </p>
+          <button type="button" id="dusur">Bir daha düşür</button>
+        </div>
+      </section>
+
+      <section class="dunya cam" aria-label="Kırılan bardak">
+        <div class="an sol" data-bas="0.07" data-son="0.23"><h2>Çay olacakları bilmiyor</h2></div>
+        <div class="an sag" data-bas="0.27" data-son="0.45">
+          <p class="dev">1.500 m/sn</p>
+          <p>Çatlak camın içinde bu hızla koşar. Bardağı baştan sona geçmesi 70 mikrosaniyeyi bulmaz.</p>
+        </div>
+        <div class="an sol" data-bas="0.5" data-son="0.67">
+          <p>Bardak artık yok. Çay hâlâ bardak biçiminde, çünkü yerçekiminin onu dökmeye vakti olmadı.</p>
+        </div>
+        <div class="an alt" data-bas="0.71" data-son="0.9">
+          <h3>Nereden kıralım?</h3>
+          <p>Çayın üstünde bir yere dokun.</p>
+          <label class="surgu"
+            ><span class="gizli">Kırılmanın zamanı</span
+            ><input id="cam-zaman" type="range" min="0" max="1" step="0.001" value="0.75"
+          /></label>
+        </div>
+      </section>
+
+      <section class="dunya isik" aria-label="Işık">
+        <div class="an sol" data-bas="0.05" data-son="0.22">
+          <h2>Işık yürüyor</h2>
+          <p>Salonda bir flaş patladı. Işık henüz duvara varmadı.</p>
+        </div>
+        <div class="an sag" data-bas="0.27" data-son="0.44">
+          <p class="dev">30 cm</p>
+          <p>Işığın bir nanosaniyede aldığı yol. Yerdeki her halka iki nanosaniye arayla geçildi.</p>
+        </div>
+        <div class="an sol" data-bas="0.49" data-son="0.65">
+          <p>
+            Karşındaki insanı da bu yüzden biraz geçmişte görürsün. Bir metre uzaktaysa 3 nanosaniye önceki
+            hâlini.
+          </p>
+        </div>
+        <div class="an sag" data-bas="0.7" data-son="0.9">
+          <h3>Karanlığa dokun</h3>
+          <p>Her dokunuş yeni bir flaş. Aynalı kürelere iyi bak.</p>
+        </div>
+      </section>
+
+      <section class="dunya molekul" aria-label="Molekül">
+        <div class="an sol" data-bas="0.05" data-son="0.24">
+          <h2>Gözünün içindesin</h2>
+          <p>Bu molekülün adı retinal. Karanlıkta bükük durur ve bir ışık parçası bekler.</p>
+        </div>
+        <div class="an sag" data-bas="0.42" data-son="0.6">
+          <p class="dev">200 fs</p>
+          <p>
+            Işık değdi, molekül düzeldi. Görmek bununla başlar. Bilinen en hızlı kimyasal tepkimelerden biri.
+          </p>
+        </div>
+        <div class="an alt" data-bas="0.64" data-son="0.745">
+          <h3>Bir ışık daha</h3>
+          <p>Molekülü tutup çevirebilirsin.</p>
+          <button type="button" id="foton">Foton yolla</button>
+        </div>
+        <div class="an sol" data-bas="0.77" data-son="0.87">
+          <p>
+            Daha kısası da ölçüldü: attosaniye. Bir saniyeye sığan attosaniye, evrenin başından beri geçen
+            saniyeden fazla.
+          </p>
+        </div>
+      </section>
+
+      <section id="kapanis" aria-label="Son" inert>
+        <h2>Bir saniye doldu<span class="tek">.</span></h2>
+        <p id="ozet"></p>
+        <button type="button" id="bastan">Bir saniye daha</button>
+      </section>
+    </main>
+
+    <p id="sayac" aria-hidden="true"><b></b> <span></span></p>
+    <nav id="gezgin" aria-label="Dünyalar"></nav>
+    <button type="button" id="ses-dugme" aria-pressed="false">Sesi aç</button>
+    <button type="button" id="sey" aria-label="Şey ile konuş" aria-expanded="false" aria-controls="sohbet">
+      <canvas width="176" height="176" aria-hidden="true"></canvas>
+    </button>
+    <div id="balon" role="status"></div>
+    <section id="sohbet" aria-label="Şey ile sohbet" hidden>
+      <header><b>Şey…</b><button type="button" id="sohbet-kapat">Kapat</button></header>
+      <div id="akis" role="log" aria-live="polite"></div>
+      <div id="oneriler"></div>
+      <form id="sor" autocomplete="off">
+        <label for="soru" class="gizli">Şey’e yaz</label
+        ><input id="soru" type="text" maxlength="160" placeholder="Şey’e yaz" enterkeyhint="send" /><button
+          type="submit"
+        >
+          Gönder
+        </button>
+      </form>
+    </section>
+    <noscript>Bir saniye… JavaScript kapalı. Açınca buradayım.</noscript>
+  </body>
+</html>

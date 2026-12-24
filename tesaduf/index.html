@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tesadüf Apartmanı</title>
+    <meta
+      name="description"
+      content="Senin saatinle yaşayan, kesiti açık bir apartman. Zillere basabilirsin."
+    />
+    <meta name="theme-color" content="#1a1f45" />
+    <link rel="icon" href="/zil.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <h1 class="gizli">Tesadüf Apartmanı</h1>
+    <canvas
+      id="sahne"
+      role="img"
+      aria-label="Kesiti açık beş katlı bir apartman. İçinde yaşayanlar saate göre hareket ediyor."
+    ></canvas>
+    <div id="isaret" aria-hidden="true"></div>
+    <div id="balon" aria-live="polite"></div>
+
+    <section id="anlat">
+      <p id="saat"><time id="saat-y">00.00</time><span id="saat-n"></span></p>
+      <div id="soz" aria-live="polite">
+        <h2 id="kim"></h2>
+        <p id="ne"></p>
+      </div>
+      <div id="soz-dugme">
+        <button id="kagit" hidden>Kâğıdı oku</button>
+        <button id="don" class="sade" hidden>Binaya dön</button>
+      </div>
+      <form id="kedi-form" hidden>
+        <label for="kedi-ad">Kediye ne diyorsun?</label
+        ><input id="kedi-ad" maxlength="14" autocomplete="off" /><button>Bu olsun</button>
+      </form>
+      <p id="adlar" hidden></p>
+    </section>
+
+    <aside id="ziller" aria-label="Zil tablosu"><ol id="zil-l"></ol></aside>
+
+    <footer id="alt">
+      <button id="oynat">Günü oynat</button>
+      <div id="serit">
+        <div id="serit-gok" aria-hidden="true"></div>
+        <input id="zaman" type="range" min="0" max="1439" step="1" aria-label="Günün saati" />
+        <div id="serit-s" aria-hidden="true"></div>
+      </div>
+      <button id="simdi" class="sade">Şimdi</button>
+      <button id="salter" class="sade" aria-pressed="false">Şalteri indir</button>
+      <button id="ses" class="sade" aria-pressed="false">Sesi aç</button>
+    </footer>
+
+    <dialog id="roman" aria-labelledby="roman-b">
+      <div class="sayfa">
+        <h2 id="roman-b">Tesadüf Apartmanı</h2>
+        <div id="roman-m"></div>
+      </div>
+      <button id="roman-k">Kâğıdı yerine bırak</button>
+    </dialog>
+    <noscript>Bu sayfa çalışmak için JavaScript ister.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
