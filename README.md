@@ -1,6 +1,6 @@
 # Beni şaşırt
 
-Dokuz küçük site. Hepsi aynı cümleyle başladı: "Beni şaşırt."
+On küçük site. Hepsi aynı cümleyle başladı: "Beni şaşırt."
 
 Tek kural vardı: hiçbiri bir öncekine benzemeyecek.
 
@@ -19,6 +19,14 @@ Bir cümlenin sonundaki noktanın içine düşersen ne görürsün? Site "Bu sit
 Bir kâğıdı kaç kez katlayabilirsin? Site "Bu sayfayı ikiye katla." diye başlıyor ve kaydırınca sayfanın kendisi katlanıyor. 14. katta senin boyunda, 23. katta gökdelenden uzun, 42. katta Ay'da. Her durak ayrı bir kâğıt işi: origami, açılır kitap, buruşuk dağ, ışık kutusu, gazete baskısı. Birinden öbürüne kâğıdı katlayarak, buruşturarak, yırtarak ya da yakarak geçiyorsun.
 
 **[Kat'ı aç](https://mucahitkrktk.github.io/surprise-me/kat/)**
+
+## Zambak
+
+![Zambak](kapak/zambak.jpg)
+
+Zambak sandığın çiçeklerin kaçı zambak? Site "Bu bir zambak değil." diye başlıyor ve bunu iki kez daha söylüyor. Aradığın çiçek toprağın altında, soğana benzeyen bir şey. Oradan filizle birlikte yukarı çıkıyor, açılan bir zambağın poleninden gece uçan bir güvenin sırtına geçiyorsun. Tozuna dokunursan ekranın lekeleniyor, bantla almadan çıkmıyor.
+
+**[Zambak'ı aç](https://mucahitkrktk.github.io/surprise-me/zambak/)**
 
 ## Ağ
 
@@ -91,4 +99,4 @@ npm install
 npm run dev -- --open
 ```
 
-Başka bir siteyi açmak için `nokta` yerine `kat`, `ag`, `tesaduf`, `su`, `saniye`, `aktarma`, `yedi` ya da `yok` yaz. Her klasörün README dosyasında o sitenin ayrıntıları var.
+Başka bir siteyi açmak için `nokta` yerine `kat`, `zambak`, `ag`, `tesaduf`, `su`, `saniye`, `aktarma`, `yedi` ya da `yok` yaz. Her klasörün README dosyasında o sitenin ayrıntıları var.

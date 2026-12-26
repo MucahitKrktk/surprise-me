@@ -1,0 +1,771 @@
+/* Zambak: yazılar, sap menüsü, polen lekesi, bant ve Soğan */
+:root {
+  --murekkep: #fff8ea;
+  --renk: #1f3f5c;
+  --govde: 'Figtree Variable', system-ui, sans-serif;
+  --baslik: 'Fraunces Variable', serif;
+  --bosluk: clamp(20px, 4.4vw, 72px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: #1f3f5c;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: var(--govde);
+  color: var(--murekkep);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#metin {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dunya {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.dunya.acik {
+  visibility: visible;
+}
+
+.an {
+  position: absolute;
+  max-width: min(27rem, 38vw);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dunya.acik .an.acik {
+  visibility: visible;
+}
+
+.an button {
+  pointer-events: auto;
+}
+
+.sol {
+  left: var(--bosluk);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+h1,
+h2,
+h3,
+.dev {
+  font-family: var(--baslik);
+  font-weight: 400;
+  line-height: 1.04;
+  text-wrap: balance;
+  margin-bottom: 0.42em;
+}
+
+h1,
+h2 {
+  font-size: clamp(2.2rem, 4.3vw, 4.4rem);
+}
+
+h3 {
+  font-size: clamp(2rem, 3.7vw, 3.7rem);
+}
+
+.an p:not(.dev) {
+  font-size: clamp(1.08rem, 1.36vw, 1.4rem);
+  line-height: 1.44;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.an p + p {
+  margin-top: 0.7em;
+}
+
+.an p.not {
+  margin-top: 1.1em;
+  padding-top: 1em;
+  border-top: 2px solid currentColor;
+  font-size: clamp(0.98rem, 1.12vw, 1.12rem);
+}
+
+.nilufer {
+  --baslik: 'Cormorant Upright', serif;
+}
+
+.nilufer h1,
+.nilufer h2 {
+  font-weight: 600;
+  line-height: 0.92;
+  font-size: clamp(3.4rem, 7.6vw, 8.4rem);
+}
+
+.nilufer .an:nth-child(2) h2 {
+  font-size: clamp(3rem, 5.8vw, 6.2rem);
+}
+
+.muge {
+  --baslik: 'Playfair Display SC', serif;
+}
+
+.muge h2,
+.muge h3 {
+  font-weight: 700;
+}
+
+.arma {
+  --baslik: 'New Rocker', serif;
+}
+
+.arma h2,
+.arma h3 {
+  font-size: clamp(2.8rem, 5.6vw, 6rem);
+  line-height: 0.95;
+}
+
+.sogan {
+  --baslik: 'Rowdies', sans-serif;
+}
+
+.sogan h2,
+.sogan h3 {
+  font-weight: 700;
+}
+
+.sogan h2 {
+  font-size: clamp(2.8rem, 6vw, 6.4rem);
+}
+
+.acilis h2 {
+  font-variation-settings: 'SOFT' 100;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.polen {
+  --baslik: 'Figtree Variable', sans-serif;
+}
+
+.polen h2,
+.polen h3 {
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.polen .an,
+.polen #cubuk {
+  background: #050505;
+  padding: clamp(14px, 1.5vw, 24px) clamp(16px, 1.7vw, 28px);
+}
+
+.polen .an {
+  margin-left: -16px;
+}
+
+.gece .an,
+.sut .an {
+  top: 11vh;
+  translate: 0 0;
+}
+
+.gece {
+  --baslik: 'Cormorant Upright', serif;
+}
+
+.gece h2 {
+  font-weight: 600;
+  font-size: clamp(2.7rem, 5.2vw, 5.6rem);
+  line-height: 0.95;
+}
+
+.yazi {
+  --baslik: 'Space Mono', monospace;
+}
+
+.yazi h3,
+.yazi .dev {
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.yazi h3 {
+  font-size: clamp(1.8rem, 3.1vw, 3.1rem);
+}
+
+.yazi .dev {
+  font-size: clamp(2.7rem, 5.6vw, 6rem);
+  white-space: nowrap;
+}
+
+.sut {
+  --baslik: 'Gloock', serif;
+}
+
+/* Mikroskop görüntüsünün altındaki ölçek */
+#cubuk {
+  position: absolute;
+  left: calc(var(--bosluk) - 16px);
+  top: 24px;
+  font:
+    700 1rem 'Space Mono',
+    monospace;
+  text-align: center;
+}
+
+#cubuk i {
+  display: block;
+  width: var(--en, 90px);
+  height: 9px;
+  margin: 0 auto 6px;
+  border: solid currentColor;
+  border-width: 0 2px 2px;
+}
+
+.dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dugmeler button,
+#bant {
+  font: 700 1.08rem var(--govde);
+  color: #1b3148;
+  background: #fff8ea;
+  border: 0;
+  padding: 0.75em 1.25em;
+  cursor: pointer;
+}
+
+.dugmeler #bastan {
+  color: #fff8ea;
+  background: #14304a;
+}
+
+.dugmeler button:hover,
+#bant:hover {
+  background: #f3a9c0;
+  color: #1b3148;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#cevap {
+  position: fixed;
+  left: var(--bosluk);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  font-size: 1.05rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+html[data-dunya='yazi'] #cevap {
+  background: var(--renk);
+}
+
+html[data-dunya='polen'] #cevap {
+  background: #050505;
+  padding: 0.3em 0.6em;
+  margin: 0 0 -0.3em -16px;
+}
+
+#cevap b {
+  font-weight: 800;
+}
+
+#ipucu {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  translate: -50% 0;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+#ipucu::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 26px;
+  margin: 8px auto 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: in 1.9s infinite cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@keyframes in {
+  0% {
+    scale: 1 0;
+  }
+  55%,
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+
+/* Polen lekesi her şeyin üstünde durur */
+#toz,
+#bantlar {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#bant {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+  white-space: nowrap;
+  background: #f4e8c4;
+  color: #6b2a05;
+  z-index: 4;
+}
+
+.serit {
+  position: absolute;
+  left: 0;
+  transform-origin: 100% 100%;
+}
+
+/* Sağdaki sap: her yaprak bir dünya, bulunduğun yer çiçek açar */
+#sap {
+  position: fixed;
+  right: 18px;
+  top: 46%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+}
+
+#sap::before {
+  content: '';
+  position: absolute;
+  right: 17px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: currentColor;
+}
+
+#sap button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 30px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+#sap i {
+  position: relative;
+  width: 36px;
+  height: 30px;
+}
+
+#sap i::before {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 9px;
+  top: 8px;
+  right: 18px;
+  background: currentColor;
+  border-radius: 100% 0;
+  transform-origin: 100% 100%;
+  transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+#sap button:nth-child(even) i::before {
+  right: 3px;
+  border-radius: 0 100%;
+  transform-origin: 0 100%;
+}
+
+#sap svg {
+  position: absolute;
+  right: 3px;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+  scale: 0;
+  rotate: -60deg;
+  transition: 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+#sap span {
+  opacity: 0;
+  translate: 8px 0;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+#sap button:hover span,
+#sap button:focus-visible span {
+  opacity: 1;
+  translate: 0 0;
+}
+
+#sap button:hover i::before {
+  scale: 1.4;
+}
+
+#sap [aria-current] i::before {
+  scale: 0 !important;
+}
+
+#sap [aria-current] svg {
+  scale: 1;
+  rotate: 0deg;
+}
+
+#ses {
+  position: fixed;
+  right: 20px;
+  top: 20px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  color: inherit;
+  font: 600 1rem var(--govde);
+  padding: 4px 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--murekkep);
+  outline-offset: 4px;
+}
+
+/* Soğan: köşeden bakar */
+#sogan {
+  position: fixed;
+  right: 14px;
+  bottom: -3px;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 6;
+  transform-origin: 50% 100%;
+  transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#sogan:hover {
+  scale: 1.1;
+}
+
+#sogan svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#sogan ellipse {
+  fill: #fffdf4;
+  stroke: #4a2418;
+  stroke-width: 2.4;
+}
+
+#sogan ellipse,
+#sogan .bebek {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#sogan.kirp ellipse,
+#sogan.kirp .bebek {
+  scale: 1 0.08;
+}
+
+.bebek {
+  fill: #2a120c;
+}
+
+.kas,
+.agiz {
+  fill: none;
+  stroke: #4a2418;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+
+.agiz {
+  stroke-width: 3.4;
+}
+
+.uzar {
+  scale: 1 var(--boy, 0);
+}
+
+.uc {
+  translate: 0 calc(var(--boy, 0) * -118px);
+}
+
+#sogan[data-evre='yok'] .bitki,
+#sogan[data-evre='uyku'] .bitki,
+.tomurcuk,
+.cicek,
+#sogan[data-evre='tomurcuk'] .filiz,
+#sogan[data-evre='çiçek'] .filiz {
+  display: none;
+}
+
+#sogan[data-evre='tomurcuk'] .tomurcuk,
+#sogan[data-evre='çiçek'] .cicek {
+  display: block;
+}
+
+#balon {
+  position: fixed;
+  right: 124px;
+  bottom: 44px;
+  max-width: min(17rem, 58vw);
+  background: #fff3cf;
+  color: #4a2418;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.34;
+  padding: 0.7em 0.95em;
+  border-radius: 16px 16px 2px;
+  opacity: 0;
+  translate: 14px 10px;
+  transition: 0.3s;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#balon.acik {
+  opacity: 1;
+  translate: 0 0;
+}
+
+#sohbet {
+  position: fixed;
+  right: 14px;
+  bottom: 86px;
+  width: min(400px, calc(100vw - 28px));
+  height: min(540px, 74dvh);
+  background: #fff3cf;
+  color: #4a2418;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 26px;
+  border-radius: 22px 22px 60px;
+}
+
+#sohbet header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+#sohbet h2 {
+  font:
+    700 1.6rem 'Rowdies',
+    sans-serif;
+  margin: 0;
+}
+
+#sohbet button {
+  color: #4a2418;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid;
+  font: 600 0.98rem var(--govde);
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+#sohbet :focus-visible {
+  outline-color: #4a2418;
+}
+
+#yazilar {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#yazilar p {
+  background: #fffdf4;
+  padding: 0.62em 0.9em;
+  line-height: 1.42;
+  max-width: 88%;
+  font-weight: 500;
+  align-self: flex-start;
+  border-radius: 14px 14px 14px 3px;
+}
+
+#yazilar .ben {
+  align-self: flex-end;
+  background: #7a2a3e;
+  color: #fff3cf;
+  border-radius: 14px 14px 3px;
+}
+
+#oneri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 14px;
+}
+
+#sor {
+  display: flex;
+  margin-right: 34px;
+}
+
+#sor input {
+  flex: 1;
+  min-width: 0;
+  font: 500 1rem var(--govde);
+  color: #4a2418;
+  background: #fffdf4;
+  border: 2px solid #4a2418;
+  border-radius: 12px 0 0 12px;
+  padding: 0.6em 0.8em;
+}
+
+#sor input::placeholder {
+  color: #805a48;
+}
+
+#sohbet button[type='submit'] {
+  color: #fff3cf;
+  background: #4a2418;
+  border: 0;
+  padding: 0 1.1em;
+  border-radius: 0 12px 12px 0;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .sol {
+    right: calc(var(--bosluk) + 20px);
+    top: 72px;
+    translate: 0 0;
+    max-width: 30rem;
+  }
+
+  .gece .an,
+  .sut .an {
+    top: 72px;
+  }
+
+  .an p.not {
+    margin-top: 0.7em;
+    padding-top: 0.7em;
+  }
+
+  #ses {
+    top: 16px;
+  }
+
+  #sap {
+    right: 4px;
+    top: 52%;
+  }
+
+  #sap span {
+    display: none;
+  }
+
+  #sogan {
+    width: 84px;
+    height: 84px;
+    right: 8px;
+  }
+
+  #balon {
+    right: 60px;
+    bottom: 92px;
+  }
+
+  #bant {
+    bottom: 64px;
+    left: var(--bosluk);
+    translate: 0 0;
+  }
+
+  #cubuk {
+    top: auto;
+    bottom: 116px;
+  }
+
+  #sohbet {
+    bottom: 72px;
+  }
+}
+
+@media (max-height: 520px) {
+  .an p.not {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ipucu::after {
+    animation: none;
+  }
+
+  #balon,
+  #sogan,
+  #sap svg {
+    transition: none;
+  }
+}

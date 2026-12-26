@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zambak</title>
+    <meta name="description" content="Bu bir zambak değil. Bu da değil. Kaydır, zambağı bul." />
+    <meta name="theme-color" content="#1f3f5c" />
+    <link rel="icon" href="/zambak.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="yol" aria-hidden="true"></div>
+
+    <main id="metin">
+      <section class="dunya nilufer" aria-label="Nilüfer">
+        <div class="an sol" data-bas="-0.1" data-son="0.3">
+          <h1>Bu bir zambak değil.</h1>
+        </div>
+        <div class="an sol" data-bas="0.38" data-son="0.68">
+          <h2>Bu nilüfer</h2>
+          <p>Su zambağı diyen çok. Zambakla tek ortak yanı adı.</p>
+          <p>Suya dokun.</p>
+        </div>
+        <div class="an sol" data-bas="0.76" data-son="1">
+          <h2>Zambak başka yerde</h2>
+        </div>
+      </section>
+
+      <section class="dunya muge" aria-label="Müge">
+        <div class="an sol" data-bas="0" data-son="0.27">
+          <h2>Bu da değil.</h2>
+          <p>Müge, öbür adıyla inci çiçeği. Vadi zambağı da derler. Kuşkonmazla akraba.</p>
+        </div>
+        <div class="an sol" data-bas="0.33" data-son="0.62">
+          <h3>Bir çan çal</h3>
+          <p>Birine dokun, komşuları da sallansın. Gerçeğine dokunma, her yeri zehirli.</p>
+        </div>
+        <div class="an sol" data-bas="0.68" data-son="1">
+          <h3>Vadideki Zambak</h3>
+          <p>Balzac’ınki de zambak değil. Romandaki zambak bir kadın.</p>
+        </div>
+      </section>
+
+      <section class="dunya arma" aria-label="Arma">
+        <div class="an sol" data-bas="0" data-son="0.27">
+          <h2>Bu hiç değil.</h2>
+          <p>Fransız krallarının zambağı. Yüzlerce yıl bayraklarda, taçlarda, mühürlerde durdu.</p>
+        </div>
+        <div class="an sol" data-bas="0.33" data-son="0.62">
+          <h3>İlmekleri sök</h3>
+          <p>Dokun, altından ne çıkacak bak.</p>
+        </div>
+        <div class="an sol" data-bas="0.68" data-son="1">
+          <h3>Süsen</h3>
+          <p>Çoğu kişiye göre armadaki çiçek su kenarında açan sarı süsen. Tartışması hâlâ bitmedi.</p>
+        </div>
+      </section>
+
+      <section class="dunya sogan" aria-label="Soğan">
+        <div class="an sol" data-bas="0" data-son="0.2">
+          <h2>Zambak bu.</h2>
+          <p>Evet, bu. Yüze yakın türü var, hepsi böyle bir soğandan çıkar.</p>
+        </div>
+        <div class="an sol" data-bas="0.25" data-son="0.5">
+          <h3>Köklerini çek</h3>
+          <p>Bazı kökleri büzüşür, soğanı aşağı çeker. Yeterince derine inince durur.</p>
+        </div>
+        <div class="an sol" data-bas="0.6" data-son="0.92">
+          <h3>Bahar geldi</h3>
+          <p>Tut filizin ucundan, çıkıyoruz.</p>
+        </div>
+      </section>
+
+      <section class="dunya acilis" aria-label="Açılış">
+        <div class="an sol" data-bas="0" data-son="0.24">
+          <h2>Ağır ağır açılıyor</h2>
+          <p>Taç yaprağının kenarı ortasından hızlı uzar. Kenarlar dalgalanır, çiçek kendini dışarı iter.</p>
+        </div>
+        <div class="an sol" data-bas="0.3" data-son="0.56">
+          <h2>Yıldız seyreden</h2>
+          <p>
+            Leslie Woodriff onu 1974’te Kaliforniya’da yetiştirdi. Benzerleri yere bakıyordu, bu göğe baktı.
+            Adı Stargazer kaldı.
+          </p>
+        </div>
+        <div class="an sol" data-bas="0.63" data-son="1">
+          <h2>Tozuna dokun</h2>
+          <p>Turuncu başlara değ, sonra ekranda gezin.</p>
+          <p class="not">
+            Evde kedi varsa bu çiçeği eve sokma. Yaprağı, tozu, vazosundaki su bile kediyi öldürebilir.
+            Şüphelendiysen bekleme, hemen veterinere götür.
+          </p>
+        </div>
+      </section>
+
+      <section class="dunya polen" aria-label="Polen">
+        <div class="an sol" data-bas="0" data-son="0.27">
+          <h2>Parmağındaki toz</h2>
+          <p>Bir tanesi milimetrenin onda birini geçmez. Üstündeki ağ yağ tutar, o yüzden yapışır.</p>
+        </div>
+        <div class="an sol" data-bas="0.33" data-son="0.62">
+          <h3>Taneleri savur</h3>
+          <p>Bir yere dokun, dağılsınlar.</p>
+        </div>
+        <div class="an sol" data-bas="0.68" data-son="1">
+          <h3>Lekeyi ovma</h3>
+          <p>Islatma da. İkisi de tozu kumaşa işler. Bantla kaldır, sonra yıka.</p>
+        </div>
+        <p id="cubuk" aria-hidden="true"><i></i><span>50 µm</span></p>
+      </section>
+
+      <section class="dunya gece" aria-label="Gece">
+        <div class="an sol" data-bas="0" data-son="0.25">
+          <h2>Kimi zambak geceyi bekler</h2>
+          <p><em>Lilium sargentiae</em> neredeyse yalnızca bir şahin güvesi sayesinde tohum tutar.</p>
+        </div>
+        <div class="an sol" data-bas="0.31" data-son="0.6">
+          <h2>Kokuya uç</h2>
+          <p>Güve seni izler. Uğradığın her çiçek sırtına toz bırakır.</p>
+        </div>
+        <div class="an sol" data-bas="0.67" data-son="1">
+          <h2>Karanlıkta renk görür</h2>
+          <p>Yıldız ışığında sen her şeyi gri görürsün. Şahin güvesi rengi seçer.</p>
+        </div>
+      </section>
+
+      <section class="dunya yazi" aria-label="Yazı">
+        <div class="an sol" data-bas="0" data-son="0.27">
+          <p class="dev">36 milyar</p>
+          <p>Kral zambağının DNA’sındaki harf sayısı. Seninki üç milyar.</p>
+        </div>
+        <div class="an sol" data-bas="0.33" data-son="0.62">
+          <h3>Bir harfi boz</h3>
+          <p>Çiçeğe dokun, başka türlü okunsun.</p>
+        </div>
+        <div class="an sol" data-bas="0.68" data-son="1">
+          <h3>Küçük bir yazım farkı</h3>
+          <p>
+            Bazı beyaz zambaklarda, boyayı yöneten proteinin tek bir halkası değişmiştir. Pembe hiç gelmez.
+          </p>
+        </div>
+      </section>
+
+      <section class="dunya sut" aria-label="Süt">
+        <div class="an sol" data-bas="0" data-son="0.25">
+          <h2>Hera uyandı</h2>
+          <p>Yunan masalı bu. Kucağındaki bebek Herakles’i itti, sütü havaya saçıldı.</p>
+        </div>
+        <div class="an sol" data-bas="0.31" data-son="0.6">
+          <h2>Yukarı giden Samanyolu oldu</h2>
+          <p>Yere düşen de ak zambak. Sütü karıştır.</p>
+        </div>
+        <div class="an sol" data-bas="0.72" data-son="1">
+          <h2>Bir damla kaldı</h2>
+        </div>
+      </section>
+
+      <section class="dunya nilufer son" aria-label="Su">
+        <div class="an sol" data-bas="0.1" data-son="1.2">
+          <h2>Bu bir zambak değil.</h2>
+          <p>Artık biliyorsun.</p>
+          <p class="dugmeler">
+            <button type="button" id="dik">Bir soğan dik</button>
+            <button type="button" id="bastan">Baştan bak</button>
+          </p>
+          <p id="bahce" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <canvas id="toz" aria-hidden="true"></canvas>
+    <div id="bantlar" aria-hidden="true"></div>
+
+    <p id="cevap"><span>Zambak mı?</span> <b>hayır</b></p>
+    <p id="ipucu" aria-hidden="true">kaydır</p>
+    <button type="button" id="bant" hidden>Tozu bantla al</button>
+    <nav id="sap" aria-label="Dünyalar"></nav>
+    <button type="button" id="ses" aria-pressed="false">Sesi aç</button>
+
+    <p id="balon" role="status"></p>
+    <section id="sohbet" aria-label="Soğan ile sohbet" hidden>
+      <header>
+        <h2>Soğan</h2>
+        <button type="button" id="kapat">Kapat</button>
+      </header>
+      <div id="yazilar" role="log" aria-live="polite"></div>
+      <div id="oneri"></div>
+      <form id="sor">
+        <label class="gizli" for="soru">Soğan’a yaz</label>
+        <input id="soru" autocomplete="off" maxlength="140" placeholder="Lale zambak mı?" />
+        <button type="submit">Sor</button>
+      </form>
+    </section>
+    <button type="button" id="sogan" aria-label="Soğan ile konuş" aria-expanded="false">
+      <svg viewBox="0 -150 120 270" aria-hidden="true">
+        <defs>
+          <linearGradient id="kabuk" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff3cf" />
+            <stop offset="0.55" stop-color="#ecc98a" />
+            <stop offset="1" stop-color="#b9705f" />
+          </linearGradient>
+          <path id="yaprak" d="M0 0C-9-12-8-30 0-40 8-30 9-12 0 0Z" />
+        </defs>
+        <g class="bitki" transform="translate(60 34)">
+          <g class="uzar">
+            <path d="M-4 6Q-3-60 0-120 3-60 4 6Z" fill="#6fa544" />
+            <path d="M0-30Q-30-44-38-74-10-66 0-42Z" fill="#7fb650" />
+            <path d="M0-52Q28-64 36-92 10-86 0-64Z" fill="#5f963c" />
+          </g>
+          <g class="uc">
+            <path class="filiz" d="M-7 6Q-9-14 0-30 9-14 7 6Z" fill="#8fc25a" />
+            <path class="tomurcuk" d="M-8 4Q-13-22 0-42 13-22 8 4Z" fill="#f3a9c0" />
+            <g class="cicek">
+              <use href="#yaprak" fill="#f7b6ca" transform="rotate(-90)" />
+              <use href="#yaprak" fill="#f7b6ca" transform="rotate(90)" />
+              <use href="#yaprak" fill="#ee7fa3" transform="rotate(-52)" />
+              <use href="#yaprak" fill="#ee7fa3" transform="rotate(52)" />
+              <use href="#yaprak" fill="#e2467c" transform="rotate(-18)" />
+              <use href="#yaprak" fill="#e2467c" transform="rotate(18)" />
+              <path d="M0 0V-26M-3 0-12-22M3 0 12-22" stroke="#cfe08a" stroke-width="2.4" fill="none" />
+              <path d="M-4-27H4M-16-23H-8M8-23H16" stroke="#c4560e" stroke-width="5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+        <path
+          d="M60 22C82 32 112 56 112 88 112 112 92 122 60 122S8 112 8 88C8 56 38 32 60 22Z"
+          fill="url(#kabuk)"
+        />
+        <path
+          d="M60 24Q34 58 38 121M60 24Q86 58 82 121M44 34Q12 66 20 110M76 34Q108 66 100 110"
+          fill="none"
+          stroke="#a8674e"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+        <g transform="translate(43 78)">
+          <ellipse rx="10" ry="11.5" />
+          <circle class="bebek" r="4.8" />
+        </g>
+        <g transform="translate(77 78)">
+          <ellipse rx="10" ry="11.5" />
+          <circle class="bebek" r="4.8" />
+        </g>
+        <path class="kas" d="M30 62 53 69M90 62 67 69" />
+        <path class="agiz" d="M50 105Q60 98 70 105" />
+      </svg>
+    </button>
+    <noscript>Bu zambak JavaScript olmadan açmıyor.</noscript>
+  </body>
+</html>

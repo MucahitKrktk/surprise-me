@@ -1,0 +1,26 @@
+{
+  "name": "zambak",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource/cormorant-upright": "^6.0.0",
+    "@fontsource/gloock": "^6.0.0",
+    "@fontsource/new-rocker": "^6.0.0",
+    "@fontsource/playfair-display-sc": "^6.0.0",
+    "@fontsource/rowdies": "^6.0.0",
+    "@fontsource/space-mono": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
